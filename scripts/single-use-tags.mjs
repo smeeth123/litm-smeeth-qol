@@ -15,7 +15,7 @@ import { applyTrustInLegacy, invokedLegacyTags } from "./people-improvements.mjs
 import { applyUsageRefresh, configureUsageRefresh } from "./usage-refresh.mjs";
 import { applyLessonsLearned, applyVividMemory, promptVividMemoryForMessage, registerPastSocket } from "./past-improvements.mjs";
 import { applyCatchMeWhenIFall, registerDevotionSocket } from "./devotion-improvements.mjs";
-import { installHelpRollState, captureHelpBookkeeping, applyHelpBookkeeping } from "./help-bookkeeping.mjs";
+import { installHelpRollState, captureHelpBookkeeping, applyHelpBookkeeping, cooperativeHelpingTags } from "./help-bookkeeping.mjs";
 import { applyLuckyBastard, applyVirtuoso } from "./lucky-bastard.mjs";
 import { applyMonstrosityOperation, configureMonstrosityOperations, captureMonstrosityThemes, applySurgeConsequences } from "./monstrosity-improvements.mjs";
 import { revealChallengeEntry, rollSpendingState, spendingFlag, canSpendRollPower, allowedSpendingOptions, REACTION_OPTIONS, promptRollEffect, promptReactionPrevention, applyRollEffect, renderSpendingCard, renderReactionSpending, decoratePendingEffects } from "./effect-spending.mjs";
@@ -534,7 +534,7 @@ export function installSingleUseRolls(DiceRollApp, options, renderer) {
     if (this._litmQolHelpPending) { ui.notifications.warn("Wait for the contribution review or close this roll to cancel it."); return; }
     const applied = DiceRollApp.applyRulesToSelectedTags(this.selectedTags, this.selectedGmTags, this.selectedStoryTags, this.challengeTags);
     const uses = new Map();
-    for (const tag of applied) {
+    for (const tag of [...applied, ...cooperativeHelpingTags(this)]) {
       const source = tag.singleUseSourceUuid ? await fromUuid(tag.singleUseSourceUuid)
         : tag.source === "scene-and-story" ? game.items.get(tag.sceneDataItemId)
         : tag.source === "npc" ? game.actors.get(tag.actorId) : this.actor;

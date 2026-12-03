@@ -7,6 +7,12 @@ const LEDGER = "helpBookkeepingRolls";
 const PATCHED = Symbol.for(`${MODULE_ID}.helpRollState`);
 const clone = value => foundry.utils.deepClone(value);
 
+// Native Help keeps its own list so the system's display and trash control
+// remain intact. Approved entries also carry their original source snapshot.
+export function cooperativeHelpingTags(app) {
+  return (app.helpingTags ?? []).flatMap(tag => tag._litmQolContribution ? [tag._litmQolContribution] : []);
+}
+
 // Keep approved contributions on their originating dialog when the system
 // rebuilds its selections from sheets or scene tags.
 export function installHelpRollState(DiceRollApp) {
@@ -28,6 +34,12 @@ export function installHelpRollState(DiceRollApp) {
       this.selectedTags = (this.selectedTags ?? []).filter(tag => !["litm-qol-help", "litm-qol-fellowship"].includes(tag.source));
       this._litmQolHelpRequestId = null;
       this._litmQolGroupRoll = null;
+      this._litmQolHelpGeneration = (this._litmQolHelpGeneration ?? 0) + 1;
+      this._litmQolHelpPending = false;
+      this._litmQolHelpReviews = 0;
+      this._litmQolHelpOffers = new Set();
+      this.helpingTags = [];
+      this.pendingHelpReqId = null;
     }
     return setOptions.call(this, options);
   };
@@ -66,7 +78,7 @@ export function captureHelpBookkeeping(app, applied, values = {}) {
   const nativeThemes = new Set((app.selectedTags ?? []).filter(tag =>
     tag.source !== "litm-qol-help" && tag.themebookId && (tag.weakness || tag.powerTag) && !tag.positive
   ).map(tag => tag.themebookId));
-  for (const tag of applied) {
+  for (const tag of [...applied, ...cooperativeHelpingTags(app)]) {
     // Native ordinary rolls carry the shared source separately from Hero tags.
     // Snapshot only invoked power tags, including powers inverted to hinder.
     if (tag.source === "fellowship-themecard" && tag.powerTag) {

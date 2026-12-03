@@ -220,36 +220,15 @@ Shake the Foundations of Magic, Speak Words Eternal, and Unearth Lost Truths pro
 
 ## Cooperative Rolls
 
-The module enhances the native **Request Help** and **Acting Together** features.
-
 ### Request Help
 
-Use **Request Help** beside Roll in the normal Quick, Detailed, or Reaction dialog. Choose active players with assigned Heroes; helpers accept or decline, select a tag from their sheet (or the available-tag selector on that sheet), and confirm it. The requester sees response statuses, and the Narrator reviews contributions and may add participant weaknesses before applying them.
-
-Eligible contributions include active theme power tags, unexpired backpack tags, Rote title tags, positive floating story tags, single-use story tags, and unscratched Fellowship relationship tags. Sources with identical names remain separate choices, and the picker labels each tag’s source. Planned, burned, scratched, and expired entries are unavailable. A player cannot contribute through two accounts assigned the same Hero.
-
-- Help contributes +1 Power and cannot be burned.
-- Relationships contribute +1 and scratch the original relationship only after a completed roll invokes them; they cannot be burned.
-- Single-use tags are consumed only by a completed roll that invokes them.
-- Hindering weaknesses award one Improve per original theme, capped at three; native awards are not duplicated.
-- Approved contributions survive sheet and scene refreshes, can be removed using the native trash control, and clear when the dialog closes or changes Hero/roll type.
-- Pending reviews block rolling. Late approval cannot attach to a closed or repurposed dialog.
-- Bookkeeping runs through the active Narrator for other players’ Heroes. Failed updates expose **Retry roll tag bookkeeping**, which preserves completed effects.
+Uses the native Help request and tag picker. The Narrator approves each contribution and may add weaknesses from the helping Hero. Each affected theme gains one Improve mark, up to its normal limit.
 
 ### Acting Together
 
-The Narrator opens **Acting Together** from the system’s Mist toolbar. 
+Uses the native Acting Together window, with a choice of Quick or Detailed. The Narrator can select Heroes’ weaknesses alongside Fellowship tags and roll directly from that window. Detailed group results include Power spending and Push Your Luck. Each affected theme gains one Improve mark, up to its normal limit.
 
-1. Choose **Detailed** or **Quick**, then **Start Group Action** and select participants.
-2. Each participating Hero offers one tag. The Narrator reviews the offers, may approve one power-tag or Backpack-item burn for 3 Power, and may add weaknesses. Rotes, floating story tags, relationships, and single-use tags cannot be burned.
-3. The Narrator reviews the contributions and modifier, and may invoke any relevant Fellowship theme power tags in addition to the Heroes’ contributions. No Hero leads or owns the group action.
-4. **Roll for Group** opens the normal roll dialog with the approved contributions. Detailed actions retain Trade Power, the native spending tracker, and Push Your Luck. The group result identifies participants and states that its outcome affects everyone.
-
-Heroes’ unrelated sheet selections are excluded from the group roll and left unchanged. The roll dialog, final Narrator confirmation, and chat message identify **Acting Together**, and the outcome affects the entire group. The final confirmation identifies the submitting player without presenting a Hero as the acting character. When group Power creates a single-use tag, choose the receiving Hero for that expenditure; Undo tracks that same Hero. Each Hero may contribute up to one tag representing their most significant contribution to the joint effort; relationship tags count toward this maximum. Relevant Fellowship theme power tags are additional shared contributions and do not count toward that limit. Removing a personal contribution from the native list also removes that Hero’s added weaknesses; the Hero remains part of the group affected by the outcome. **Choose Participants Again** restarts collection without spending resources.
-
-Invoked Fellowship theme power tags are scratched on their original shared theme after the roll completes. Uninvoked tags and canceled rolls are unaffected; safe retries do not scratch tags recovered after an earlier roll.
-
-Group burns, relationship scratches, single-use consumption, and weakness Improve apply to their original sources after the completed result message exists. Ordinary chat, Sacrifice, rejection, and cancellation do not trigger cooperative bookkeeping. Stale burn/weakness/relationship sources stop execution before dice are rolled.
+Contributed burns, relationship tags, Fellowship tags, and single-use tags update their original sources after the roll.
 
 ## Expanded Roll Options
 
